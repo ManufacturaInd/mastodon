@@ -36,6 +36,14 @@ pt-PT:
     user_count_before: Por cá andam
     what_is_mastodon: O que é o Mastodon?
   accounts:
+    api_errors:
+      2fa_required: A sua conta não pode ser usada sem um segundo fator de autenticação configurado
+      account_deleted: A sua conta foi eliminada
+      account_suspended: A sua conta foi suspensa
+      login_disabled: A sua conta está atualmente desativada
+      memorial: A sua conta foi transformada em memorial
+      pending_approval: A sua conta está a aguardar aprovação de moderação
+      pending_confirmation: A sua conta tem em falta um endereço de e-mail confirmado
     errors:
       cannot_be_added_to_collections: Esta conta não pode ser adicionada às coleções.
     followers:
@@ -57,10 +65,8 @@ pt-PT:
     self_follow_error: Não é permitido seguir a tua própria conta
   admin:
     account_actions:
-      action: Executar ação
       already_silenced: Esta conta já foi limitada.
       already_suspended: Esta conta já foi suspensa.
-      title: Executar ação de moderação em %{acct}
     account_moderation_notes:
       create: Criar nota
       created_msg: Nota de moderação criada!
@@ -97,8 +103,9 @@ pt-PT:
       demote: Despromovida
       destroyed_msg: Os dados de %{username} estão agora em fila de espera para serem eliminados de imediato
       disable: Congelar
-      disable_sign_in_token_auth: Desactivar token de autenticação por e-mail
-      disable_two_factor_authentication: Desactivar 2FA
+      disable_sign_in_token: Desativar o desafio do código de segurança temporariamente
+      disable_sign_in_token_auth: Desativar token de autenticação por e-mail
+      disable_two_factor_authentication: Desativar autenticação por dois fatores (2FA)
       disabled: Congelada
       discoverable:
         disabled: O autor não optou por ficar detetável
@@ -110,6 +117,7 @@ pt-PT:
       email: E-mail
       email_status: Estado do e-mail
       enable: Descongelar
+      enable_sign_in_token: Ativar código de segurança
       enable_sign_in_token_auth: Ativar token de autenticação por e-mail
       enabled: Ativado
       enabled_msg: Descongelou a conta %{username}
@@ -262,11 +270,9 @@ pt-PT:
         disable_2fa_user: Desativar 2FA
         disable_custom_emoji: Desativar emoji personalizado
         disable_relay: Desativar retransmissor
-        disable_sign_in_token_auth_user: Desativar token de autenticação por e-mail para o utilizador
         disable_user: Desativar utilizador
         enable_custom_emoji: Ativar emoji personalizado
         enable_relay: Ativar retransmissor
-        enable_sign_in_token_auth_user: Ativar token de autenticação por e-mail para o utilizador
         enable_user: Ativar utilizador
         memorialize_account: Transformar conta num memorial
         promote_user: Promover utilizador
@@ -332,11 +338,9 @@ pt-PT:
         disable_2fa_user_html: "%{name} desativou o requerimento de autenticação em dois passos para o utilizador %{target}"
         disable_custom_emoji_html: "%{name} desativou o emoji %{target}"
         disable_relay_html: "%{name} desativou o retransmissor %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} desativou o token de autenticação por e-mail para %{target}"
         disable_user_html: "%{name} desativou o início de sessão para o utilizador %{target}"
         enable_custom_emoji_html: "%{name} ativou o emoji %{target}"
         enable_relay_html: "%{name} ativou o retransmissor %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} ativou o token de autenticação por e-mail para %{target}"
         enable_user_html: "%{name} ativou o início de sessão para o utilizador %{target}"
         listable_tag_html: pode ser sugerida
         memorialize_account_html: "%{name} transformou a conta de %{target} num memorial"
@@ -798,12 +802,10 @@ pt-PT:
       add_new: Adicionar novo repetidor
       delete: Eliminar
       description_html: Um <strong>repetidor de federação</strong> é um servidor intermediário que troca grandes volumes de publicações públicas entre instâncias que o subscrevem e publicam. <strong>Ele pode ajudar pequenas e medias instâncias a descobrir conteúdo do fediverso</strong> que, de outro modo, exigiria que os utilizadores locais seguissem manualmente outras pessoas em instâncias remotas.
-      disable: Desactivar
-      disabled: Desactivado
-      enable: Activar
-      enable_hint: Uma vez activado, a tua instância irá subscrever a todas as publicações deste repetidor e irá começar a enviar as suas publicações públicas para ele.
-      enabled: Activado
-      inbox_url: URL do repetidor
+      disable: Desativar
+      disabled: Desativado
+      enable: Ativar
+      enabled: Ativado
       pending: À espera da aprovação do repetidor
       save_and_enable: Guardar e activar
       setup: Configurar uma ligação ao repetidor
@@ -823,11 +825,7 @@ pt-PT:
       actions:
         delete_description_html: As publicações denunciadas e/ou coleções serão eliminadas e um aviso será registado para o ajudar a tomar medidas em futuras infrações pela mesma conta.
         mark_as_sensitive_description_html: A media nas publicações denunciadas será marcada como sensível e uma punição será registada para ajudá-lo a escalar ações em futuras infrações pela mesma conta.
-        other_description_html: Veja mais opções para controlar o comportamento da conta e personalizar a comunicação para a conta denunciada.
         resolve_description_html: Nenhuma ação será tomada contra a conta denunciada, não será registada nenhuma reprimenda e a denúncia será fechada.
-        silence_description_html: O perfil será visível apenas para aqueles que já o seguem ou o procurem manualmente, limitando fortemente o seu alcance. Pode sempre ser revertido. Encerra todas as denúncias contra esta conta.
-        suspend_description_html: A conta e todo o seu conteúdo ficará inacessível e, eventualmente apagado, pelo que interagir com ela será impossível. Reversível durante 30 dias. Encerra todas as denúncias contra esta conta.
-      actions_description_html: Decida a ação a tomar para resolver esta denúncia. Se decidir por uma ação punitiva contra a conta denunciada, um e-mail de notificação será enviado, excetuando quando selecionada a categoria <strong>Spam</strong>.
       actions_description_remote_html: Decida quais as medidas a tomar para resolver esta denúncia. Isso apenas afetará como <strong>o seu</strong> servido comunica com esta conta remota e gere o seu conteúdo.
       actions_no_posts: Esta denúncia não tem nenhuma publicação associada para ser eliminada
       add_to_report: Adicionar mais à denúncia
@@ -1024,6 +1022,13 @@ pt-PT:
         disabled: Para ninguém
         users: Para utilizadores locais que se encontrem autenticados
       external:
+        directory: Diretoria do Servidor
+        opt_in_server_directory:
+          description: Permita que o seu servidor seja listado em diretorias de servidor, como o destaque em https://joinmastodon.org/servers.
+          title: Adicione o seu servidor para a diretoria do servidor
+        opt_in_server_recommendation:
+          description: Permitir que o seu servidor seja recomendado no horário de inscrição em aplicativos como os clientes oficiais do Mastodon.
+          title: Adicione o seu servidor para recomendação
         preamble: Controle quantas informações do seu servidor são partilhadas com outros serviços e como o seu servidor deve ser encontrado.
         privacy: Privacidade
         publish_statistics: Publicar estatísticas
@@ -1133,50 +1138,6 @@ pt-PT:
       appeal_approved: Contestado
       appeal_pending: Contestação pendente
       appeal_rejected: Contestação rejeitada
-    system_checks:
-      database_schema_check:
-        message_html: Existem migrações de bases de dados pendentes. Execute-as para garantir que a aplicação se comporta como esperado
-      elasticsearch_analysis_index_mismatch:
-        message_html: As definições do analisador de índices do Elasticsearch estão desactualizadas. Por favor, execute <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: O cluster elasticsearch não está de boa saúde (estado vermelho), as funcionalidades de pesquisa não estão disponíveis
-      elasticsearch_health_yellow:
-        message_html: O cluster elasticsearch não está de boa saúde (estado amarelo), pode querer investigar o motivo
-      elasticsearch_index_mismatch:
-        message_html: Os mapeamentos elasticsearch estão desatualizados. Por favor, executa <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Ver a documentação
-        message_html: O teu cluster elasticsearch tem mais de um nó, mas o Mastodon não está configurado para os usar.
-      elasticsearch_preset_single_node:
-        action: Ver documentação
-        message_html: O teu cluster elasticsearch tem apenas um nó, <code>ES_PRESET</code> deve ser configurado para <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: O índice de sistema elasticsearch está desatualizado devido a uma mudança de configuração. Por favor, executa <code>tootctl search deploy --reset-chewy</code> para o atualizar.
-      elasticsearch_running_check:
-        message_html: Não foi possível conectar ao Elasticsearch. Verifica se está a correr, ou desactiva a pesquisa de texto completo
-      elasticsearch_version_check:
-        message_html: 'Versão de Elasticsearch incompatível: %{value}'
-        version_comparison: A versão de Elasticsearch %{running_version} está em execução. No entanto, é obrigatória a versão %{required_version}
-      rules_check:
-        action: Gerir regras do servidor
-        message_html: Não definiu nenhuma regra para o servidor.
-      sidekiq_process_check:
-        message_html: Nenhum processo Sidekiq em execução para a(s) fila(s) %{value}. Reveja a configuração do seu Sidekiq
-      software_version_check:
-        action: Ver atualizações disponíveis
-        message_html: Está disponível uma atualização do Mastodon.
-      software_version_critical_check:
-        action: Ver atualizações disponíveis
-        message_html: Está disponível uma atualização crítica do Mastodon. Por favor, atualize assim que possível.
-      software_version_patch_check:
-        action: Ver atualizações disponíveis
-        message_html: Está disponível uma atualização do Mastodon com correções de problemas.
-      upload_check_privacy_error:
-        action: Verifique aqui para mais informações
-        message_html: "<strong>O seu servidor web está mal configurado. A privacidade dos seus utilizadores está em risco.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Verifique aqui para mais informações
-        message_html: "<strong>O seu armazenamento de objetos está mal configurado. A privacidade dos seus utilizadores está em risco.</strong>"
     tags:
       moderation:
         not_trendable: Não pode ser destacado
@@ -1329,9 +1290,6 @@ pt-PT:
     warning_presets:
       add_new: Adicionar novo
       delete: Eliminar
-      edit_preset: Editar o aviso predefinido
-      empty: Ainda não definiu nenhum aviso predefinido.
-      title: Predefinições de aviso
     webhooks:
       add_new: Adicionar endpoint
       delete: Eliminar
@@ -1411,7 +1369,6 @@ pt-PT:
     animations_and_accessibility: Animações e acessibilidade
     boosting_preferences: Definições de partilha
     boosting_preferences_info_html: "<strong>Dica:</strong> Independente das definições, <kbd>Shift</kbd> + <kbd>Clique</kbd> no ícone %{icon} de Partilhar vai partilhar de imediato."
-    discovery: Descobrir
     localization:
       body: O Mastodon é traduzido por voluntários.
       guide_link: https://pt.crowdin.com/project/mastodon/
@@ -2382,6 +2339,14 @@ pt-PT:
       further_actions_html: Se não foi você, recomendamos %{action} imediatamente, pois a conta pode ter sido comprometida.
       subject: Falha na autenticação do segundo fator
       title: Falha na autenticação do segundo fator
+    sign_in_token:
+      change_password: altere a sua palavra-passe
+      details: 'Aqui estão os detalhes da tentativa:'
+      explanation: 'Detetamos uma tentativa de entrar na sua conta após um longo tempo de inatividade. Se for você, insira o código de segurança abaixo na página de acesso:'
+      further_actions: 'Se não foi você, por favor altere a sua palavra-passe e ative a autenticação em duas etapas na sua conta. Pode fazê-lo aqui:'
+      further_actions_html: Se não foi você, recomendamos que %{action} imediatamente e ative a autenticação de dois fatores para manter a sua conta segura.
+      subject: Por favor, confirme a tentativa de acesso
+      title: Tentativa de acesso
     suspicious_sign_in:
       change_password: alterar a palavra-passe
       details: 'Eis os pormenores do início de sessão:'
@@ -2471,8 +2436,12 @@ pt-PT:
       title: Olá, %{name}!
   users:
     follow_limit_reached: Não podes seguir mais do que %{limit} pessoas
+    generic_access_help_html: Problemas a aceder à sua conta? Pode entrar em contacto com %{email} para obter ajuda
     go_to_sso_account_settings: Ir para as definições de conta do seu fornecedor de identidade
-    invalid_otp_token: Código de autenticação inválido
+    inactive_sign_in_confirmation: Já faz algum tempo desde que entrou, por isso enviamos um código de segurança para o seu endereço de e-mail para confirmar que é você.
+    inactive_sign_in_title: Por favor, confirme o código de segurança
+    invalid_otp_token: Código de dois fatores inválido
+    invalid_sign_in_token: Código de segurança inválido
     otp_lost_help_html: Se perdeste o acesso a ambos, podes entrar em contacto com %{email}
     rate_limited: Demasiadas tentativas de autenticação. Tenta novamente mais tarde.
     seamless_external_login: Estás ligado através de um serviço externo. Por isso, as configurações da palavra-passe e do e-mail não estão disponíveis.
@@ -2499,9 +2468,8 @@ pt-PT:
     invalid_credential: Chave de segurança inválida
     nickname: Alcunha
     nickname_hint: Introduz a alcunha da tua nova chave de segurança
-    not_enabled: Ainda não activaste o WebAuthn
-    not_supported: Este navegador não suporta chaves de segurança
-    otp_required: Para usar chaves de segurança, activa primeiro a 2FA.
+    not_enabled: Ainda não ativaste o WebAuthn
+    not_supported: Este navegador não funciona com chaves de segurança
     registered_on: Registado em %{date}
   wrapstodon:
     description: Veja como %{name} utilizou o Mastodon este ano!

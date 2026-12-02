@@ -63,6 +63,10 @@ pt-PT:
         prompt_html: "%{client_name}, uma aplicação externa, está a pedir-nos autorização para aceder à tua conta. <strong>Se não reconheces ou não confias nesta aplicação, então não a autorizes.</strong>"
         review_permissions: Rever autorizações
         title: Autorização necessária
+      require_reauth:
+        log_out_and_continue: Terminar sessão e continuar
+        prompt_html: Está atualmente conectado como <strong>%{handle}</strong>, mas para continuar, terá que sair.
+        title: Reautenticação requerida
       show:
         title: Agora copia o código desta autorização e cola na aplicação.
     authorized_applications:

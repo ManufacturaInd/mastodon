@@ -19,17 +19,15 @@ pt-PT:
         text: Podes usar a sintaxe das postas, como URLs, hashtags e referências
         title: Opcional. Não visível para o destinatário
       admin_account_action:
-        include_statuses: O utilizador vai ver que publicações causaram a ação de moderação ou aviso
-        send_email_notification: O utilizador vai receber uma explicação sobre o que aconteceu com a sua conta
-        text_html: Opcional. Podes utilizar a sintaxe das postas. Podes <a href="%{path}">adicionar avisos predefinidos</a> para poupar tempo
+        include_statuses: O utilizador verá quais as publicações que foram a razão da moderação ou advertência
+        send_email_notification: O utilizador receberá uma explicação sobre o que aconteceu com a sua conta
         type_html: Escolhe o que fazer com <strong>%{acct}</strong>
         types:
           disable: Impede o utilizador de usar a sua conta, mas não elimina ou oculta o seu conteúdo.
-          none: Usa isto para enviar um aviso ao utilizador, sem executar nenhuma outra ação.
-          sensitive: Força todos os anexos de media deste utilizador a serem marcados como sensíveis.
-          silence: Impede que o utilizador seja capaz de publicar com visibilidade pública, ocultando as suas publicações e notificações de pessoas que não o seguem.
-          suspend: Evita qualquer interação de ou para esta conta e elimina o seu conteúdo. Reversível num período de 30 dias.
-        warning_preset_id: Opcional. É possível adicionar texto personalizado no fim do predefinido
+          none: Use isto para enviar um aviso ao utilizador, sem espoletar nenhuma outra ação.
+          sensitive: Força todos os anexos de media deste utilizador a serem sinalizados como sensíveis.
+          silence: Impede que o utilizador possa publicar com visibilidade pública, ocultando as suas publicações e notificações de pessoas que não o seguem. Encerra todas as denúncias contra esta conta.
+          suspend: Evita qualquer interação de ou para esta conta e elimina o seu conteúdo. Reversível num período de 30 dias. Encerra todas as denúncias contra esta conta.
       announcement:
         all_day: Quando marcado, apenas as datas do intervalo de tempo serão mostradas
         ends_at: Opcional. O anúncio vai ser retirado nesta data
@@ -191,12 +189,10 @@ pt-PT:
       account_migration:
         acct: Nome de utilizador da nova conta
       account_warning_preset:
-        text: Texto pré-definido
         title: Título
       admin_account_action:
         include_statuses: Incluir no e-mail as publicações denunciadas
         send_email_notification: Notificar o utilizador por e-mail
-        text: Aviso personalizado
         type: Ação
         types:
           disable: Congelar
@@ -204,7 +200,6 @@ pt-PT:
           sensitive: Sensível
           silence: Limitar
           suspend: Suspender
-        warning_preset_id: Usar um aviso pré-definido
       announcement:
         all_day: Evento que dura todo o dia
         ends_at: Fim do evento
@@ -245,7 +240,6 @@ pt-PT:
         setting_always_send_emails: Enviar sempre notificações por e-mail
         setting_auto_play_gif: Reproduzir GIF automaticamente
         setting_boost_modal: Controlar visibilidade da partilha
-        setting_color_scheme: Esquema de cores
         setting_contrast: Contraste
         setting_default_language: Idioma de publicação
         setting_default_privacy: Visibilidade da publicação
@@ -258,6 +252,8 @@ pt-PT:
         setting_display_media_default: Pré-definição
         setting_display_media_hide_all: Ocultar todos
         setting_display_media_show_all: Mostrar todos
+        setting_display_own_boosts: Mostrar os meus próprios impulsos no meu feed principal
+        setting_display_own_posts: Mostrar as minhas próprias publicações no meu feed principal
         setting_emoji_style: Estilo de emojis
         setting_expand_spoilers: Expandir sempre as publicações marcadas com avisos de conteúdo
         setting_favourite_modal: Pedir confirmação antes de favoritar
@@ -270,12 +266,12 @@ pt-PT:
         setting_system_font_ui: Usar o tipo de letra padrão do sistema
         setting_system_scrollbars_ui: Utilizar a barra de deslocação predefinida do sistema
         setting_theme: Tema do sítio
-        setting_trends: Mostrar as tendências de hoje
-        setting_unfollow_modal: Pedir confirmação antes de deixar de seguir alguém
+        setting_unfollow_modal: Solicitar confirmação antes de deixar de seguir alguém
         setting_use_blurhash: Mostrar gradientes coloridos para medias ocultas
         setting_use_pending_items: Modo lento
         severity: Gravidade
         sign_in_token_attempt: Código de segurança
+        sign_in_token_resend: Reenviar código de segurança
         title: Título
         type: Tipo de importação
         username: Nome de utilizador

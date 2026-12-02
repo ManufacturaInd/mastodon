@@ -20,12 +20,11 @@ pt-PT:
       unconfirmed: Tens de confirmar o teu endereço de e-mail antes de continuar.
     mailer:
       confirmation_instructions:
-        action: Verificar o teu endereço de e-mail
-        action_with_app: Confirmar e regressar a %{app}
-        explanation: Criaste uma conta na Ciberlândia com este endereço de e-mail, não foi? O botão abaixo vai levar-te ao próximo passo.
-        explanation_when_pending: Pediste um convite para a Ciberlândia com este endereço de e-mail. Logo que o valides no link abaixo, vamos rever a tua inscrição. Podes iniciar sessão para alterar os teus dados ou eliminar a tua conta, mas não vais poder aceder à maioria das funções até à tua conta ser aprovada. Se a tua inscrição não for aceite, os teus dados vão ser eliminados. Se não solicitaste este convite, por favor não ligues a este e-mail.
-        extra_html: Por favor lê <a href="%{terms_path}">as regras da instância</a> e os <a href="%{policy_path}">termos de serviço</a>.
-        subject: 'Ciberlândia: Instruções de confirmação %{instance}'
+        action: Verificar o endereço de e-mail
+        explanation: Foi criada uma conta em %{host} com este endereço de e-mail. Está a um clique de ativá-la. Se não foi você que fez este registo, por favor ignore esta mensagem.
+        explanation_when_pending: Candidatou-se com um convite para %{host} com este endereço de e-mail. Logo que confirme o seu endereço de e-mail, iremos rever a sua candidatura. Pode iniciar sessão para alterar os seus dados ou eliminar a sua conta, mas não poderá aceder à maioria das funções até que a sua conta seja aprovada. Se a sua inscrição for indeferida, os seus dados serão eliminados, pelo que não será necessária qualquer ação adicional da sua parte. Se não solicitou este convite, queira ignorar este e-mail.
+        extra_html: Por favor leia as <a href="%{terms_path}">regras do servidor</a> e os <a href="%{policy_path}">nossos termos de serviço</a>.
+        subject: 'Mastodon: instruções de confirmação para %{instance}'
         title: Verificar o endereço de e-mail
       email_changed:
         explanation: 'O e-mail associado à tua conta será alterado para:'
