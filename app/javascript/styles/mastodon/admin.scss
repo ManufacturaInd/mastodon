@@ -1023,9 +1023,7 @@ a.name-tag,
 
         &,
         .username {
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          @include mixins.text-ellipsis;
         }
       }
 
@@ -1056,9 +1054,7 @@ a.name-tag,
 }
 
 .one-line {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  @include mixins.text-ellipsis;
 }
 
 .ellipsized-ip {
@@ -1337,9 +1333,7 @@ a.name-tag,
 
   .announcements-list__item__title {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    @include mixins.text-ellipsis;
   }
 
   .announcements-list__item__meta {
@@ -1776,9 +1770,8 @@ a.sparkline {
 
       .button {
         min-width: 0;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        overflow: hidden;
+        @include mixins.text-ellipsis;
+
         max-width: 100%;
       }
     }
@@ -2712,5 +2705,32 @@ h3.server-checks-category {
       align-items: center;
       gap: 8px;
     }
+  }
+}
+
+table.providers {
+  tr {
+    height: var(--space-12);
+  }
+
+  td {
+    vertical-align: middle;
+
+    &:first-child {
+      width: var(--space-10);
+    }
+  }
+
+  .providers__initials {
+    width: auto;
+    min-height: var(--space-10);
+    padding: var(--space-2) var(--space-4);
+    margin: var(--space-2);
+    text-align: center;
+    color: var(--color-text-primary);
+    background: var(--color-bg-highlight);
+    border: 0;
+    border-radius: var(--radius-2);
+    font-weight: bold;
   }
 }

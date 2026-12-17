@@ -1,7 +1,7 @@
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
 import {
-  RssSimpleIcon,
+  StackIcon,
   BookmarkSimpleIcon,
   PlusIcon,
   InfoIcon,
@@ -190,7 +190,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 <NavigationLink
                   key={feed.id}
                   to={`/lists/${feed.id}`}
-                  icon={RssSimpleIcon}
+                  icon={StackIcon}
                 >
                   {feed.title}
                 </NavigationLink>
@@ -223,23 +223,9 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
               </ListSection>
             )}
 
-            {isAdmin && (
-              <NavigationLink
-                withDivider
-                as='a'
-                href='/admin/dashboard'
-                icon={GavelIcon}
-              >
-                <FormattedMessage
-                  id='navigation_bar.administration'
-                  defaultMessage='Administration'
-                />
-              </NavigationLink>
-            )}
-
             {isManager && (
               <NavigationLink
-                withDivider={!isAdmin}
+                withDivider
                 as='a'
                 href='/admin/reports'
                 icon={ShieldStarIcon}
@@ -247,6 +233,20 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 <FormattedMessage
                   id='navigation_bar.moderation'
                   defaultMessage='Moderation'
+                />
+              </NavigationLink>
+            )}
+
+            {isAdmin && (
+              <NavigationLink
+                withDivider={!isManager}
+                as='a'
+                href='/admin/dashboard'
+                icon={GavelIcon}
+              >
+                <FormattedMessage
+                  id='navigation_bar.administration'
+                  defaultMessage='Administration'
                 />
               </NavigationLink>
             )}

@@ -4,13 +4,12 @@ import { FormattedMessage, useIntl } from 'react-intl';
 
 import classNames from 'classnames';
 
-import { DotsThreeIcon, ShareNetworkIcon } from '@phosphor-icons/react';
+import { DotsThreeIcon } from '@phosphor-icons/react';
 
-import { statusInteraction } from '@/mastodon/actions/interactions';
 import { fetchStatus } from '@/mastodon/actions/statuses';
 import { useCurrentAccountId } from '@/mastodon/hooks/useAccountId';
 import { useDismissible } from '@/mastodon/hooks/useDismissible';
-import { useAccountStatus } from '@/mastodon/hooks/useStatus';
+import { useAccountStatus, useStatus } from '@/mastodon/hooks/useStatus';
 import { quickBoosting } from '@/mastodon/initial_state';
 import type { AccountStatusShape, StatusShape } from '@/mastodon/models/status';
 import {
@@ -29,6 +28,7 @@ import {
   LegacyDropdownMenuItems,
 } from '../menu';
 import { Popover } from '../popover';
+import { ShareIconButton } from '../share_button';
 
 import {
   useStatusContext,
@@ -56,27 +56,6 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
 }) => {
   const status = useAccountStatus(statusId);
   const reblogStatus = useAccountStatus(reblogId);
-  const { contextType } = useStatusContext();
-  const statusUrl = status?.url ?? status?.uri;
-
-  // Actions
-  const dispatch = useAppDispatch();
-  const handleShareClick = useCallback(() => {
-    if (!statusUrl) {
-      return;
-    }
-
-    // We need to make this partial as by default share always is set, despite not being supported in FF.
-    const nav = navigator as Partial<Pick<Navigator, 'share'>> &
-      Pick<Navigator, 'clipboard'>;
-    if (nav.share) {
-      void nav.share({
-        url: statusUrl,
-      });
-    } else {
-      dispatch(statusInteraction({ statusId, intent: 'copy', contextType }));
-    }
-  }, [contextType, dispatch, statusId, statusUrl]);
 
   const { reply, like, bookmark } = useStatusIcons(statusId);
 
@@ -145,14 +124,11 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
       </ToggleButton>
 
       {isPublic && (
-        <IconButton
+        <ShareIconButton
           size='sm'
           variant='ghost'
-          icon={ShareNetworkIcon}
-          onClick={handleShareClick}
-        >
-          <FormattedMessage id='status.share' defaultMessage='Share' />
-        </IconButton>
+          value={status.url ?? status.uri}
+        />
       )}
 
       <ToggleIconButton
@@ -177,7 +153,8 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
 export const StatusReblogButton: React.FC<{
   statusId: string;
   children: React.ReactNode;
-}> = ({ statusId, children }) => {
+  className?: string;
+}> = ({ statusId, children, className }) => {
   const { boost, quote } = useStatusIcons(statusId);
 
   const isBoosted = !!boost.active;
@@ -203,9 +180,23 @@ export const StatusReblogButton: React.FC<{
     [boost],
   );
 
-  const preventMenuOpenOnShiftClick = useCallback((e?: React.MouseEvent) => {
-    return !e?.shiftKey;
-  }, []);
+  const dispatch = useAppDispatch();
+  const quoteApproval = useStatus(statusId)?.quote_approval;
+
+  const handleMenuOpen = useCallback(
+    (e?: React.MouseEvent) => {
+      // Public and hashtag streams do not send personalized quote policies,
+      // so posts from these streams have `quote_approval` set to `null`.
+      // So we fetch the post again to know if it can be quoted.
+      if (!e?.shiftKey && quoteApproval === null) {
+        dispatch(
+          fetchStatus(statusId, { forceFetch: true, alsoFetchContext: false }),
+        );
+      }
+      return !e?.shiftKey;
+    },
+    [dispatch, quoteApproval, statusId],
+  );
 
   if (quickBoosting) {
     return (
@@ -220,7 +211,7 @@ export const StatusReblogButton: React.FC<{
         leadingIcon={boost.icon}
         disabled={boost.disabled}
         onClick={boost.action}
-        className={boostSpin ? classes.boostSpin : undefined}
+        className={classNames(className, boostSpin && classes.boostSpin)}
         onAnimationEnd={handleBoostAnimationEnd}
       >
         {children}
@@ -229,7 +220,7 @@ export const StatusReblogButton: React.FC<{
   }
 
   return (
-    <Menu onOpen={preventMenuOpenOnShiftClick}>
+    <Menu onOpen={handleMenuOpen}>
       <MenuTrigger
         as={ToggleButton}
         size='sm'
@@ -247,7 +238,7 @@ export const StatusReblogButton: React.FC<{
         }}
         onClick={handleShiftClick}
         leadingIcon={boost.icon}
-        className={boostSpin ? classes.boostSpin : undefined}
+        className={classNames(className, boostSpin && classes.boostSpin)}
         onAnimationEnd={handleBoostAnimationEnd}
       >
         {children}

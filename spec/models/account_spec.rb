@@ -133,6 +133,30 @@ RSpec.describe Account do
     end
   end
 
+  describe '#display_name_or_username' do
+    subject { account.display_name_or_username }
+
+    let(:account) { Fabricate.build(:account, username: 'alice', display_name:) }
+
+    context 'when the display name is present' do
+      let(:display_name) { 'Alice' }
+
+      it { is_expected.to eq 'Alice' }
+    end
+
+    context 'when the display name is nil' do
+      let(:display_name) { nil }
+
+      it { is_expected.to eq 'alice' }
+    end
+
+    context 'when the display name is empty' do
+      let(:display_name) { '' }
+
+      it { is_expected.to eq 'alice' }
+    end
+  end
+
   describe '#save_with_optional_media!' do
     before do
       stub_request(:get, 'https://remote.test/valid_avatar').to_return(request_fixture('avatar.txt'))
@@ -901,17 +925,7 @@ RSpec.describe Account do
       context 'when account has been updated in the last week' do
         let(:last_webfingered_at) { 4.days.ago }
 
-        context 'when there is no other account from the same domain with an feature approval policy' do
-          it { is_expected.to be false }
-        end
-
-        context 'when there is another account from the same domain with a feature approval policy' do
-          before do
-            Fabricate(:remote_account, domain: account.domain, feature_approval_policy: 1)
-          end
-
-          it { is_expected.to be true }
-        end
+        it { is_expected.to be false }
       end
     end
   end
